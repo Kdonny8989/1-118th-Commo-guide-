@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Commo Reference • 1-118th INF</title>
+  <style>
+    :root {
+      --primary: #0d1f30;
+      --primary-light: #1a3a55;
+      --accent: #7a9fbf;
+      --bg: #0b1a2b;
+      --card-bg: #112433;
+      --text: #e3eaf0;
+      --text-secondary: #8aaac4;
+      --border: #2a4a62;
+      --danger: #b33a3a;
+      --warning: #b8860b;
+      --success: #3a8a5a;
+      --highlight: #1d405a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 60px;
+    }
+    .app-header {
+      background: var(--primary);
+      padding: 14px 16px 10px;
+      border-bottom: 2px solid var(--accent);
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    .app-header .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .app-header .logo-icon {
+      font-size: 2rem;
+    }
+    .app-header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #c8dce8, #9bbdd6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .app-header .sub {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+      -webkit-text-fill-color: var(--text-secondary);
+    }
+    .search-bar {
+      padding: 10px 16px;
+      background: var(--primary);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: #1a3146;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    .search-bar input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 159, 191, 0.2);
+    }
+    .search-bar input::placeholder {
+      color: var(--text-secondary);
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 12px 20px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nav-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-btn .icon { font-size: 1.4rem; }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--primary-light);
+      color: white;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .card-header {
+      padding: 12px 16px;
+      background: linear-gradient(to right, #0f2030, #152a3d);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #c4def0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-header::after {
+      content: '';
+      font-size: 0.7rem;
+      transition: transform 0.2s;
+      color: var(--accent);
+    }
+    .card.collapsed .card-header::after { transform: rotate(-90deg); }
+    .card-body { padding: 12px 16px; font-size: 0.88rem; }
+    .card.collapsed .card-body { display: none; }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    th, td { padding:6px 8px; text-align:left; border-bottom:1px solid #1f3a4d; }
+    th { background:#0a1a26; font-weight:600; color:var(--accent); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.3px; }
+    tr:hover td { background:#1a2f40; }
+    ol, ul { padding-left:1.2rem; }
+    li { margin-bottom:0.3rem; }
+    .step-list { counter-reset:step; list-style:none; padding-left:0; }
+    .step-list li { position:relative; padding-left:2rem; margin-bottom:0.5rem; }
+    .step-list li::before {
+      counter-increment:step;
+      content:counter(step);
+      position:absolute;
+      left:0;
+      top:0;
+      background:var(--primary-light);
+      color:white;
+      width:1.3rem;
+      height:1.3rem;
+      border-radius:50%;
+      font-size:0.65rem;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .badge { display:inline-block; padding:0.1rem 0.5rem; border-radius:4px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
+    .badge-red { background:#3a1a1a; color:#e88a8a; }
+    .badge-amber { background:#3a2a0a; color:#e8b84a; }
+    .badge-green { background:#1a3a2a; color:#7ac89a; }
+    .badge-blue { background:#1a2a4a; color:#7ab8e8; }
+    .highlight-box { background:#1a2a3a; border-left:4px solid var(--accent); padding:10px 14px; border-radius:0 8px 8px 0; margin:6px 0; font-size:0.85rem; }
+    .warning-box { background:#2a2a0a; border-left:4px solid var(--warning); padding:10px 14px; border-radius:0 8px 8px 0; margin:6px 0; font-size:0.85rem; }
+    .danger-box { background:#2a0a0a; border-left:4px solid var(--danger); padding:10px 14px; border-radius:0 8px 8px 0; margin:6px 0; font-size:0.85rem; }
+    .sub-section-title { font-weight:700; color:var(--accent); margin:12px 0 6px; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.4px; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kbd { background:#1a2a3a; border:1px solid var(--border); border-radius:4px; padding:0.1rem 0.4rem; font-family:monospace; font-size:0.8rem; color:var(--accent); }
+    .no-results { text-align:center; padding:2rem 1rem; color:var(--text-secondary); }
+    @media (max-width:600px) {
+      .two-col { grid-template-columns:1fr; }
+      .nav-grid { grid-template-columns:repeat(3, 1fr); }
+      .app-header h1 { font-size:1rem; }
+    }
+    @media (max-width:400px) {
+      .nav-grid { grid-template-columns:repeat(2, 1fr); }
+    }
+    .footer-meta { text-align:center; font-size:0.7rem; color:var(--text-secondary); margin-top:20px; padding-top:14px; border-top:1px solid var(--border); letter-spacing:0.3px; }
+  </style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="logo-row">
+    <span class="logo-icon"></span>
+    <div>
+      <h1>1-118th INF • Commo Ref</h1>
+      <div class="sub">WHEREVER MY COUNTRY CALLS</div>
+    </div>
+  </div>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder=" Search procedures, prowords, frequencies..." oninput="filterContent()">
+</div>
+
+<div class="container">
+  <div class="nav-grid" id="navGrid">
+    <button class="nav-btn active" onclick="showSection('procedures')"><span class="icon"></span><span>RTO</span></button>
+    <button class="nav-btn" onclick="showSection('phonetic')"><span class="icon"></span><span>Phonetic</span></button>
+    <button class="nav-btn" onclick="showSection('prowords')"><span class="icon"></span><span>Prowords</span></button>
+    <button class="nav-btn" onclick="showSection('asip')"><span class="icon"></span><span>ASIP</span></button>
+    <button class="nav-btn" onclick="showSection('mbitr')"><span class="icon"></span><span>MBITR</span></button>
+    <button class="nav-btn" onclick="showSection('jcr')"><span class="icon"></span><span>JCR/JBC-P</span></button>
+    <button class="nav-btn" onclick="showSection('prc150')"><span class="icon"></span><span>PRC-150</span></button>
+    <button class="nav-btn" onclick="showSection('prc117')"><span class="icon"></span><span>PRC-117</span></button>
+    <button class="nav-btn" onclick="showSection('dagr')"><span class="icon"></span><span>DAGR</span></button>
+  </div>
+
+  <!-- ===== RTO PROCEDURES ===== -->
+  <div id="procedures" class="section active">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">PMCS &amp; Troubleshooting</div><div class="card-body">
+      <ul>
+        <li>Verify system properly seated, has power, cables connected correctly.</li>
+        <li>Ensure correct frequency, COMSEC, and time.</li>
+        <li>Check for moisture, dust, corrosion between ports and antenna base.</li>
+        <li>Clean contacts with pencil eraser or soft brush. Ensure O-rings present.</li>
+        <li>Check antennas for breaks; cables for cuts. Ensure contact pin not broken.</li>
+        <li>Verify grounding; tighten/reconnect if needed.</li>
+        <li>Check batteries and contact pins on portable systems.</li>
+        <li>Perform BIT test by turning FCTN switch to TEST.</li>
+      </ul>
+      <div class="danger-box"><strong>CAUTION:</strong> DO NOT OPEN casing of any radio. If repairs go beyond these steps, contact S-6 or C&E.</div>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">COMSEC Compromise Procedures</div><div class="card-body">
+      <p class="sub-section-title">Compromise Defined:</p>
+      <ul>
+        <li>Loss of keyed Radio or CCI</li>
+        <li>Loss of filled load device. If CIK inserted  COMPROMISE. Without CIK  "compromise cannot be ruled out."</li>
+        <li>Loss of unfilled radio (CCI incident if confirmed not keyed)</li>
+      </ul>
+      <div class="highlight-box">Immediately notify Higher HQ or Local COMSEC Custodian with brief explanation. Follow-up report with COMSEC short title and edition within 30 minutes.</div>
+      <p class="sub-section-title">Possible Actions:</p>
+      <ol>
+        <li>Early supersession of keys (controlling authority only)</li>
+        <li>Brigade change to alternate HOPSET ID for FM Command net</li>
+        <li>Brigade change Julian date for all FM nets</li>
+        <li>Limit operational traffic on affected nets</li>
+      </ol>
+      <div class="warning-box">Once confirmed or treated as compromise, refer to BDE SOP or Higher HQ.</div>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Loss of Communications</div><div class="card-body">
+      <ol class="step-list">
+        <li>Attempt to raise unit on different net (BDE O&amp;I, BDE A&amp;L, BN CMD, S/C TACSAT, HF, Phone).</li>
+        <li>Contact adjacent unit to physically make contact.</li>
+        <li>If frequency period change occurred, try old frequency.</li>
+        <li>If no response after 2 consecutive hours, notify battle captain. They will recommend to commander if aircraft needed.</li>
+      </ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Radio Check Procedures</div><div class="card-body">
+      <ul>
+        <li>Use radio checks sparingly to minimize transmission time.</li>
+        <li>Transmit only when you have message traffic.</li>
+      </ul>
+      <div class="highlight-box"><strong>Example:</strong><br>ALPHA THIS IS BRAVO RADIO CHECK OVER<br>BRAVO THIS IS ALPHA ROGER OUT</div>
+    </div></div>
+  </div>
+
+  <!-- ===== PHONETIC ===== -->
+  <div id="phonetic" class="section">
+    <div class="two-col">
+      <div class="card"><div class="card-header" onclick="toggleCard(this)">Phonetic Alphabet</div><div class="card-body" style="padding:0">
+        <table>
+          <tr><th>Letter</th><th>Word</th></tr>
+          <tr><td>A</td><td>ALFA</td></tr><tr><td>B</td><td>BRAVO</td></tr><tr><td>C</td><td>CHARLIE</td></tr><tr><td>D</td><td>DELTA</td></tr><tr><td>E</td><td>ECHO</td></tr><tr><td>F</td><td>FOXTROT</td></tr><tr><td>G</td><td>GOLF</td></tr><tr><td>H</td><td>HOTEL</td></tr><tr><td>I</td><td>INDIA</td></tr><tr><td>J</td><td>JULIETT</td></tr><tr><td>K</td><td>KILO</td></tr><tr><td>L</td><td>LIMA</td></tr><tr><td>M</td><td>MIKE</td></tr><tr><td>N</td><td>NOVEMBER</td></tr><tr><td>O</td><td>OSCAR</td></tr><tr><td>P</td><td>PAPA</td></tr><tr><td>Q</td><td>QUEBEC</td></tr><tr><td>R</td><td>ROMEO</td></tr><tr><td>S</td><td>SIERRA</td></tr><tr><td>T</td><td>TANGO</td></tr><tr><td>U</td><td>UNIFORM</td></tr><tr><td>V</td><td>VICTOR</td></tr><tr><td>W</td><td>WHISKEY</td></tr><tr><td>X</td><td>X-RAY</td></tr><tr><td>Y</td><td>YANKEE</td></tr><tr><td>Z</td><td>ZULU</td></tr>
+        </table>
+      </div></div>
+      <div class="card"><div class="card-header" onclick="toggleCard(this)">Numerical Pronunciation</div><div class="card-body" style="padding:0">
+        <table>
+          <tr><th>Numeral</th><th>Spoken</th></tr>
+          <tr><td>0</td><td>ZE-RO</td></tr><tr><td>1</td><td>WUN</td></tr><tr><td>2</td><td>TOO</td></tr><tr><td>3</td><td>TREE</td></tr><tr><td>4</td><td>FOW-ER</td></tr><tr><td>5</td><td>FIFE</td></tr><tr><td>6</td><td>SIX</td></tr><tr><td>7</td><td>SEV-EN</td></tr><tr><td>8</td><td>AIT</td></tr><tr><td>9</td><td>NIN-ER</td></tr>
+        </table>
+        <div style="padding:8px 12px;font-size:0.82rem;">
+          <p style="font-weight:600;margin-bottom:4px;">Examples:</p>
+          <table>
+            <tr><td>44</td><td>FOW-ER FOW-ER</td></tr>
+            <tr><td>90</td><td>NIN-ER ZE-RO</td></tr>
+            <tr><td>136</td><td>WUN TREE SIX</td></tr>
+            <tr><td>1200</td><td>WUN TOO ZE-RO ZE-RO</td></tr>
+            <tr><td>1478</td><td>WUN FOW-ER SEV-EN AIT</td></tr>
+            <tr><td>7000</td><td>SEV-EN THOU-SAND</td></tr>
+            <tr><td>16000</td><td>WUN SIX TOU-SAND</td></tr>
+            <tr><td>812681</td><td>AIT WUN TOO SIX AIT WUN</td></tr>
+          </table>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ===== PROWORDS ===== -->
+  <div id="prowords" class="section">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Radio / Telephone Prowords</div><div class="card-body" style="padding:0">
+      <table>
+        <tr><th>Proword</th><th>Meaning</th></tr>
+        <tr><td>ALL AFTER</td><td>Portion of message after</td></tr>
+        <tr><td>ALL BEFORE</td><td>Portion of message before</td></tr>
+        <tr><td>BREAK</td><td>Separation of text</td></tr>
+        <tr><td>CORRECT</td><td>Transmission is correct</td></tr>
+        <tr><td>CORRECTION</td><td>Error, correct version follows</td></tr>
+        <tr><td>DISREGARD — OUT</td><td>Transmission in error, disregard</td></tr>
+        <tr><td>DO NOT ANSWER</td><td>No reply expected</td></tr>
+        <tr><td>FIGURES</td><td>Numerals follow</td></tr>
+        <tr><td>FLASH</td><td>Precedence FLASH (enemy contact, 10 min)</td></tr>
+        <tr><td>FROM</td><td>Originator follows</td></tr>
+        <tr><td>IMMEDIATE</td><td>Precedence immediate</td></tr>
+        <tr><td>INFO</td><td>Addresses for information</td></tr>
+        <tr><td>I AUTHENTICATE</td><td>Reply to challenge</td></tr>
+        <tr><td>I READ BACK</td><td>Response to read back</td></tr>
+        <tr><td>I SAY AGAIN</td><td>Repeating transmission</td></tr>
+        <tr><td>I SPELL</td><td>Spell phonetically</td></tr>
+        <tr><td>MESSAGE</td><td>Message recording follows</td></tr>
+        <tr><td>MORE TO FOLLOW</td><td>Additional traffic</td></tr>
+        <tr><td>OUT</td><td>End, no answer required</td></tr>
+        <tr><td>OVER</td><td>End, response required</td></tr>
+        <tr><td>PRIORITY</td><td>Precedence PRIORITY</td></tr>
+        <tr><td>READ BACK</td><td>Repeat exactly as received</td></tr>
+        <tr><td>RELAY (TO)</td><td>Transmit to addresses</td></tr>
+        <tr><td>ROGER</td><td>Received satisfactorily</td></tr>
+        <tr><td>ROUTINE</td><td>Precedence ROUTINE</td></tr>
+        <tr><td>SAY AGAIN</td><td>Repeat last transmission</td></tr>
+        <tr><td>SILENCE</td><td>Cease transmission immediately</td></tr>
+        <tr><td>SILENCE LIFTED</td><td>Resume transmission</td></tr>
+        <tr><td>SPEAK SLOWER</td><td>Reduce transmission speed</td></tr>
+        <tr><td>THIS IS</td><td>Station designator follows</td></tr>
+        <tr><td>TIME</td><td>Date/time group follows</td></tr>
+        <tr><td>TO</td><td>Addressed for action</td></tr>
+        <tr><td>VERIFY</td><td>Verify with originator</td></tr>
+        <tr><td>WAIT</td><td>Pause a few seconds</td></tr>
+        <tr><td>WAIT OUT</td><td>Pause longer</td></tr>
+        <tr><td>WILCO</td><td>Received, understood, will comply</td></tr>
+        <tr><td>WORD AFTER</td><td>Word that follows</td></tr>
+        <tr><td>WORD BEFORE</td><td>Word that precedes</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- ===== ASIP ===== -->
+  <div id="asip" class="section">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Capabilities &amp; Configurations</div><div class="card-body">
+      <div class="two-col">
+        <div><p class="sub-section-title">Capabilities</p><ul>
+          <li>SC &amp; FH (100 hops/sec)</li><li>30–87.975 MHz, 25 kHz spacing</li>
+          <li>2320 frequencies</li><li>8 SC presets, 6 FH presets</li>
+          <li>Built-in Self-Test</li>
+        </ul></div>
+        <div><p class="sub-section-title">Power / Range</p><ul>
+          <li><strong>Low:</strong> 500 µW — 200–400m</li>
+          <li><strong>Medium:</strong> 160 mW — 400m–5km</li>
+          <li><strong>High:</strong> 4 W — 5–10km</li>
+          <li><strong>PA:</strong> 50 W — 10–40km</li>
+        </ul></div>
+      </div>
+      <p class="sub-section-title">Configurations</p>
+      <table>
+        <tr><th>Model</th><th>Description</th></tr>
+        <tr><td>AN/PRC-119F</td><td>Manpack</td></tr>
+        <tr><td>AN/VRC-87F</td><td>One short-range</td></tr>
+        <tr><td>AN/VRC-88F</td><td>One short-range + dismount</td></tr>
+        <tr><td>AN/VRC-89F</td><td>Short + long (1 PA)</td></tr>
+        <tr><td>AN/VRC-90F</td><td>One long-range (1 PA)</td></tr>
+        <tr><td>AN/VRC-91F</td><td>Short + long + dismount</td></tr>
+        <tr><td>AN/VRC-92F</td><td>Two long-range (2 PAs)</td></tr>
+      </table>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Start-Up Procedures</div><div class="card-body">
+      <ol class="step-list">
+        <li>Turn selector to <strong>LD</strong> (pull past "Z" down to LD).</li>
+        <li>Power on  WAIT  FILL 13.</li>
+        <li>Auto FH/CT.</li>
+        <li>Turn to <strong>TEST</strong>  displays <strong>GOOD</strong>.</li>
+        <li>Turn back to <strong>LD</strong>.</li>
+        <li>Press <span class="kbd">MENU</span> to change settings.</li>
+        <li>Press <span class="kbd">7 (CHG)</span> to toggle options.</li>
+      </ol>
+      <table>
+        <tr><th>Subtask</th><th>Action</th></tr>
+        <tr><td>Set Volume</td><td>MENU  1-9 (Vol), 0 (Whisper)</td></tr>
+        <tr><td>Set Channel</td><td>MENU until CHAN  1-6, 0=MAN, 7=CUE</td></tr>
+        <tr><td>Set Power</td><td>MENU until PWR  CHG</td></tr>
+        <tr><td>Set Mode</td><td>MENU until MODE  CHG</td></tr>
+        <tr><td>Set COMSEC</td><td>MENU until CMSC  CHG</td></tr>
+      </table>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load SC Frequency</div><div class="card-body">
+      <ol class="step-list">
+        <li>Select CHAN 1-6, MAN (7), or CUE (0)</li>
+        <li>Press <span class="kbd">FREQ</span>  <span class="kbd">CLR</span></li>
+        <li>Enter 5-digit frequency</li>
+        <li>Press <span class="kbd">STO</span></li>
+        <li>Repeat for each channel</li>
+      </ol>
+      <p class="sub-section-title">Communicate on SC</p>
+      <ol class="step-list"><li>Set Function Knob to <strong>SQ ON</strong></li><li>Select channel</li><li>Press <strong>PTT</strong></li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load COMSEC SC/FH</div><div class="card-body">
+      <ol class="step-list">
+        <li>Set mode SC/FH, COMSEC to CT</li><li>Function switch to <strong>LD</strong></li>
+        <li>Connect Fill device to AUD/FILL</li><li>Press <span class="kbd">LOAD</span> (HTEK appears)</li>
+        <li>Press <span class="kbd">STO</span></li><li>Press button 1-6 to store (beep)</li>
+        <li>Repeat for all 6 slots</li>
+      </ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load HOPSET / NET ID / Time</div><div class="card-body">
+      <p class="sub-section-title">HOPSET</p>
+      <ol><li>Ensure MAN(7) and CUE(0) loaded</li><li>Change SC  FH</li><li>Connect SKL to AUD/FILL</li><li>Choose HOPSET  follow SKL</li><li>Repeat for each channel</li></ol>
+      <p class="sub-section-title">NET ID</p>
+      <div class="warning-box">Function Knob must be in <strong>LD</strong></div>
+      <ol><li>Press <span class="kbd">7 (CHG)</span> until channel</li><li>Press channel #</li><li>Press <span class="kbd">FREQ</span> + <span class="kbd">MENU (CLR)</span></li><li>Screen shows "F ---"  enter NET ID  <span class="kbd">STO</span></li></ol>
+      <p class="sub-section-title">Time</p>
+      <div class="danger-box">Load Zulu time from DAGR. NEVER from watch or app.</div>
+      <ol><li>Press <span class="kbd">TIME</span>  Julian date screen</li><li><span class="kbd">MENU CLR</span>  enter date  <span class="kbd">STO</span></li><li>Press <span class="kbd">TIME</span> again  hours/minutes</li><li><span class="kbd">MENU CLR</span>  enter Zulu time from DAGR</li><li>At 10 seconds out, countdown  <span class="kbd">STO</span> at 0</li><li>Confirm within 4 seconds of DAGR</li><li>Press <span class="kbd">FREQ</span> to display FH NET ID</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Troubleshooting</div><div class="card-body">
+      <p class="sub-section-title">Excessive Static</p><ul><li>Check power level, grounding, antenna cables</li></ul>
+      <p class="sub-section-title">Can't Talk on Same Freq</p><ul><li>Verify antennas, Julian/time from DAGR, same channel/NET ID, PA/HIGH power</li></ul>
+      <p class="sub-section-title">RT FAULT</p><ul><li>Re-seat radio in mount, check pins/battery</li></ul>
+    </div></div>
+  </div>
+
+  <!-- ===== MBITR ===== -->
+  <div id="mbitr" class="section">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load PJC Keys</div><div class="card-body">
+      <div class="warning-box"><strong>Note:</strong> NO PJC flashes when COMSEC not loaded. PJC must be loaded first.</div>
+      <p class="sub-section-title">MBITR</p>
+      <ol class="step-list"><li>Power on MBITR</li><li><span class="kbd">ALT</span>+<span class="kbd">MODE</span>  KEYFILL  <span class="kbd">ENT</span></li><li>Highlight DS102  <span class="kbd">ENT</span></li><li>Highlight KEY TYPE  arrows to PJC  <span class="kbd">ENT</span></li><li>Press <span class="kbd">PTT</span> to receive COMSEC</li></ol>
+      <p class="sub-section-title">SKL</p>
+      <ol class="step-list"><li>Turn SKL on  Login</li><li>KEY TAB  highlight PJC Key  LOAD</li><li>Connect Fill Cable  PROTOCOL DS-102  <span class="kbd">OK</span></li><li>Verify TEXT ID: JOSEKI PPK  <span class="kbd">OK</span></li><li>Press <span class="kbd">PTT</span> on MBITR  Fill Successful/Failure</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load TEK / COMSEC</div><div class="card-body">
+      <ol class="step-list"><li>Power on MBITR  <span class="kbd">ALT</span>+<span class="kbd">MODE</span></li><li>Highlight KEY FILL  <span class="kbd">ENT</span></li><li>Highlight COMSEC/DS102  <span class="kbd">ENT</span> (MBITR shows KEY TEK 1)</li></ol>
+      <p class="sub-section-title">SKL</p>
+      <ol class="step-list"><li>EQS Icon  C1 tab  highlight key edition</li><li>FILE  TRANSMIT  LOAD</li><li>PROTOCOL DS-102  NONICOM Transfer  <span class="kbd">OK</span></li><li>Follow directions  SEND  <span class="kbd">PTT</span> on MBITR</li><li>Operation Successful  NO to repeat</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load HOPSET</div><div class="card-body">
+      <ol class="step-list"><li><span class="kbd">ALT</span>+<span class="kbd">MODE</span>  KEY FILL  MODE 2/3  <span class="kbd">ENT</span></li><li>MBITR shows PTT TO LOAD  connect fill cable</li></ol>
+      <p class="sub-section-title">SKL</p>
+      <ol class="step-list"><li>EQS  C1  FILE  TRANSMIT  LOAD Selected Locations</li><li>SELECT ALL  NONICOM Transfer  NEXT  follow directions  SEND</li></ol>
+      <p class="sub-section-title">MBITR Load</p>
+      <ol class="step-list"><li>Press <span class="kbd">PTT</span>  LOADING</li><li>Takes ~20 seconds to complete</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">SINCGARS Setup</div><div class="card-body">
+      <ul><li><span class="kbd">ALT</span>+<span class="kbd">ENT</span> = light</li><li><span class="kbd">UP/DOWN</span> scroll menus</li><li><span class="kbd">ALT</span>+<span class="kbd">UP/DOWN</span> scroll numbers</li></ul>
+      <ol class="step-list"><li>Turn on RT</li><li><span class="kbd">ALT</span>+<span class="kbd">MODE</span>  PROGRAM  RADIO CONFIG</li><li>Select CHAN, SECURE/PLAIN, PWR (1-5W for SINCGARS)</li><li>Mode: BASIC/SINCGARS</li><li>ECCM: SC/FH</li><li>TEK: COMSEC slot</li><li>NET ID, OFFSET, FADE, SQLCH</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load Time on MBITR</div><div class="card-body">
+      <ol class="step-list"><li><span class="kbd">ALT</span>+<span class="kbd">MODE</span>  PROGRAM  GLOBAL  SET CLOCK</li><li>DAY (Julian)  HOUR  MIN (go 1 min ahead, press ENT at 00 sec)</li><li><span class="kbd">ESC</span> to main menu</li><li><span class="kbd">ALT</span>+<span class="kbd">MODE</span>  MAINTENANCE  CHECK CLOCK</li></ol>
+    </div></div>
+  </div>
+
+  <!-- ===== JCR / JBC-P ===== -->
+  <div id="jcr" class="section">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">JCR Start-Up</div><div class="card-body">
+      <ol class="step-list"><li>PWR/Quit on DAGR</li><li>Verify Sky View  PRESENT POSITION</li><li>PMA ON (BFT-2)</li><li>CB1 ON</li><li>DU PWR 4+ seconds</li><li>Start  Login  password</li><li>NO to Virus Scan</li><li>OPS  KGV-72 RUN</li><li>Verify GPS/LOCAL COMM gumballs</li></ol>
+      <div class="highlight-box">Proper startup is vital. Most malfunctions result from improper startup/shutdown.</div>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">JCR Shutdown</div><div class="card-body">
+      <ol class="step-list"><li>Start  Shut Down  Shut Down  YES</li><li>CB1 OFF</li><li>PMA/S1  TRANSCEIVER OFF</li><li>KGV-72 OFF</li><li>DAGR PWR/Quit</li></ol>
+      <div class="danger-box">Do not power off PU without shutdown procedure. Do NOT select Destroy System.</div>
+      <div class="warning-box">Leaving PU circuit breaker ON drains vehicle battery.</div>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">JCR Role Changing</div><div class="card-body">
+      <ol class="step-list"><li>START/LOG OFF  YES</li><li>START/LOGIN  password</li><li>CURRENT ROLE drop-down  YES</li><li>Select CorpsDivisionBrigadeBattalionCompanyPlatoon</li><li>Select match  OK  OK</li><li>Classification  OK  NO to virus scan</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">JCR Troubleshooting</div><div class="card-body">
+      <p class="sub-section-title">No Signal</p><ul><li>Verify SATCOM line-of-sight</li><li>Check PMA ON, KGV-72 installed</li><li>Verify/connect W1A, W3Z cables</li><li>Load keys IAW TM</li><li>Contact maintenance if still no signal</li></ul>
+      <p class="sub-section-title">KGV-72 Flashing Green/Amber</p><ul><li>Switch to ADMIN  check W3Z cable  contact maintenance if persists</li></ul>
+      <p class="sub-section-title">KGV-72 Solid Red</p><div class="danger-box">Contact maintenance immediately — loss of JOSEKI or mismatched keys.</div>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">JBC-P Start-Up &amp; Shutdown</div><div class="card-body">
+      <p class="sub-section-title">Start-Up</p>
+      <ol class="step-list"><li>DAGR ON  Transceiver ON</li><li>KGV-72 RUN (5 min cycle)</li><li>CPU ON  DU PWR 4-5s</li><li>Login (first password, then second)</li><li>SECRET  NO to virus scan  NO to Firefox update</li></ol>
+      <p class="sub-section-title">Shutdown</p>
+      <ol class="step-list"><li>Settings  Systems Actions  Shutdown</li><li>Wait 3-5 min for display to shut off</li><li>CPU OFF  KGV-72 OFF  Transceiver OFF  DAGR OFF</li></ol>
+      <div class="danger-box">Failure to shutdown completely drains vehicle battery.</div>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">JBC-P Role Changing</div><div class="card-body">
+      <ol class="step-list"><li>TOOLS/SYSTEM ACTIONS/LOGOUT  OK</li><li>Login  CURRENT ROLE drop-down  YES</li><li>Select CorpsDivisionBrigadeBattalionCompanyPlatoon</li><li>OK  OK  classification  OK  NO to virus scan</li></ol>
+    </div></div>
+  </div>
+
+  <!-- ===== PRC-150 ===== -->
+  <div id="prc150" class="section">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Configuration</div><div class="card-body">
+      <ol class="step-list"><li>Press <span class="kbd">PGM</span></li><li>CONFIG  RADIO</li><li>TX Power (HIGH/MED/LOW)</li><li>Squelch (OFF/ON), Squelch level (HIGH/MED/LOW)</li><li>FM Squelch type (NOISE/TONE)</li><li>Radio Silence (OFF/ON)</li><li>Internal Coupler (ENABLED/BYPASSED)</li><li>FM Deviation (8.0/6.5/5.0 kHz)</li><li>CW Offset (0/1000 Hz)</li><li>RX Noise Blanking (OFF/ON)</li><li>Compression (OFF/ON)</li><li>20W PA Coupler (MEMORY TUNE/LEARN TUNE/DISABLED)</li><li>Radio Self ID (001-254)</li><li>Error Beeps (OFF/ON)</li><li><span class="kbd">PGM</span> to exit</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Channel Presets</div><div class="card-body">
+      <ol class="step-list"><li><span class="kbd">PGM</span>  MODE  PRESET  CHANNEL</li><li>Enter # (000-199)</li><li>RX FREQ  TX FREQ</li><li>Modulation (USB/LSB/FM/ALE/CW)</li><li>Defaults: AGC SPEED, IF BW, RX ONLY, LIMIT MAX TX PWR, ENABLE HAIL TX, ENABLE SSB SCAN</li><li>Next channel  repeat</li><li><span class="kbd">CLR</span>  <span class="kbd">PGM</span></li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load COMSEC w/SKL</div><div class="card-body">
+      <ol class="step-list"><li>Function switch LD</li><li>FILL DEVICE (KYK-13/KYK-15)</li><li>CRYPTO TYPE (ANDVT-BD/VINSON/KG-84)</li><li>KEY TYPE (TEK/KEK), KEY NUMBER (01-25)</li><li>SKL: KEYS tab  select key  LOAD</li><li>DS-102, KYK-13 activation  <span class="kbd">OK</span></li><li>Status: PRESS INITIATE BUTTON  <span class="kbd">ENT</span> on radio</li><li>LOAD ANOTHER KEY?  disconnect  Function switch to CT/TD</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Manual &amp; System Presets</div><div class="card-body">
+      <p class="sub-section-title">Manual</p>
+      <ol class="step-list"><li><span class="kbd">PGM</span>  MODE  PRESET  MANUAL</li><li>RADIO MODE (FIX)  CHANNEL #  MODEM PRESET (OFF)</li><li>ENCRYPTION TYPE (TYPE I)  CRYPTO MODE (ANDVT-HF/VINSON)</li><li>ENCRYPTION KEY  PT VOICE MODE  CC/CT VOICE MODE</li><li>ENABLE (YES)  <span class="kbd">PGM</span></li></ol>
+      <p class="sub-section-title">System</p>
+      <ol class="step-list"><li><span class="kbd">PGM</span>  MODE  PRESET  MANUAL</li><li>SYSTEM PRESET (SYSPRE1-75)  Name it</li><li>RADIO MODE (FIX/ALE)  CHANNEL #  MODEM PRESET (OFF)</li><li>ENCRYPTION TYPE  CRYPTO MODE  KEY  PT VOICE  CC/CT VOICE</li><li>ENABLE (YES)  <span class="kbd">PGM</span></li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">ALE Programming</div><div class="card-body">
+      <ol class="step-list"><li>Ensure all channels programmed first</li><li><span class="kbd">PGM</span>  MODE  ALE  CHAN_GROUP</li><li>ADD  CHANNEL GROUP #  ADD  CHANNEL numbers</li><li><span class="kbd">CLR</span> x3  ADDRESS  SELF  ADD  3-digit Self Address</li><li>Select CHANNEL GROUP  INDIVIDUAL  ADD  3-digit INDIV ADDR</li><li>Select CHANNEL GROUP  ASSOC SELF</li><li>Repeat for each ALE Net</li><li>NET  ADD  Net Address  select CHANNEL GROUP  ASSOC SELF</li><li>ADD NET MEMBER  <span class="kbd">CLR</span> x5  CONFIG</li><li>MAX SCAN CHANNELS  LISTEN BEFORE TX ON  KEY TO CALL OFF</li><li>MAX TUNE TIME  LINK TIMEOUT  LINK TO CALLS</li><li>AMD OPERATION ENABLED  AMD AUTO DISPLAY ENABLED</li><li>SCAN RATE ASYNC  LINK PROTECT KEY  <span class="kbd">PGM</span>  ALE Mode</li></ol>
+    </div></div>
+  </div>
+
+  <!-- ===== PRC-117 ===== -->
+  <div id="prc117" class="section">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">LOS Fixed Frequency</div><div class="card-body">
+      <ol class="step-list"><li><span class="kbd">PGM</span>  NORM  NET</li><li>ACTIVATE? YES  NET TYPE: LOS FIX FREQUENCY</li><li>FREQ  enter RX then TX</li><li>RECEIVE ONLY? NO</li><li>COMSEC (VINSON/ANDVT/KG-84)  KEY</li><li>ANALOG DATA (NO for voice)</li><li>DATA/VOC: ADF port for voice</li><li>DEVIATION: 6.5 kHz for SINCGARS</li><li>SYNC/ASYNC  modulation (FM/AM/TCM/HPW)</li><li>SQUELCH (NONE/TONE/NOISE/DIGITAL)</li><li>POWER  NAME  <span class="kbd">CLR</span> x3</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Dedicated TACSAT</div><div class="card-body">
+      <ol class="step-list"><li><span class="kbd">PGM</span>  NORM  NET  NET # (00-99)</li><li>ACTIVATE? YES  NET TYPE: SATCOM</li><li>FREQ: code (001-239) or 999 for manual</li><li>RECEIVE ONLY? NO</li><li>COMSEC (VINSON for 25kHz, ANDVT for 5kHz, KG-84)</li><li>KEY  Training Frames/Redundancy</li><li>ANALOG DATA  DATA/VOC (MS181 or HPW)</li><li>SYNCH/ASYNCH  SQUELCH (Digital ON/OFF)</li><li>POWER  NAME  <span class="kbd">CLR</span> x3</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load COMSEC w/SKL</div><div class="card-body">
+      <ol class="step-list"><li>Function switch LD  FILL DEVICE KYK-13</li><li>CRYPTO TYPE SATELLITE  KEY TYPE TSK  KEY # 01</li><li>Connect to J1. SKL: KEYS tab  select key  LOAD</li><li>DS-102  <span class="kbd">OK</span>  PRESS INITIATE BUTTON  <span class="kbd">ENT</span> on radio</li><li>Then load ANDVT TEK 01 same way</li><li>Function switch to CT</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">SINCGARS FH</div><div class="card-body">
+      <p class="sub-section-title">Loadset</p>
+      <ol><li>LD  FILL DEVICE CYZ-10 RDS  connect to ADF(J1)</li><li>SKL: EQS  RT-1523  LOAD  NONICOM Transfer  NEXT  SEND</li><li>PRESS LOAD BUTTON  LOAD on radio</li></ol>
+      <p class="sub-section-title">Programming</p>
+      <ol><li><span class="kbd">PGM</span>  NORM  NET  NET #  FREQUENCY HOPPING  SINCGARS</li><li>HOPSET  LATE NET ENTRY (NO)  COMSEC</li><li>ANALOG DATA  DATA/VOC  POWER  NAME</li><li>GENERAL  CONFIG  CUE FREQ  MEMBER/MASTER  HOPSET_COPY</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">DAMA Programming</div><div class="card-body">
+      <p class="sub-section-title">Net</p>
+      <ol><li>PT  <span class="kbd">PGM</span> (8)  DAMA  PRESETS  NETS</li><li>Select Net (0-9)  ACTIVATE? YES</li><li>CHANNEL # (SAA 2.A.4)  TRANSMIT CAPABILITY FULL</li><li>CONSTANT KEY PORT NO  RANGING (ACTIVE/PASSIVE/FIXED)</li><li>ADDR: BASE_ADDRESS (TBA)  GUARD_LIST</li><li>TRANsEC: ORDERWIRE ENCRYPTION ON  TSK 01</li><li>POWER (20W TX, 50W VAU)  NAME</li></ol>
+      <p class="sub-section-title">Port Configuration</p>
+      <ol><li><span class="kbd">PGM</span>  DAMA  PRESETS  PORT_CONFIGS</li><li>COMSEC: CRYPTO Mode  KEY TEK 01</li><li>VINSON: ANALOG DATA  ANDVT: TRAINING FRAMES</li><li>KG-84: SYNCHRONIZATION  DATA/VOC: MELP</li><li>CONFIG_CODE (25kHz/5kHz)  NAME</li></ol>
+      <p class="sub-section-title">Destination &amp; Ops</p>
+      <ol><li><span class="kbd">PGM</span>  DAMA  PRESETS  DESTINATIONS</li><li>25kHz_AC  ADD  TBA of other radios</li><li>MODE (3)  DAMA  (0) for freqs</li><li>Enter downlink from SAA 2.A.5  calculate azimuth/elevation</li><li>Point antenna  after CONNECTED, CALL (1)</li></ol>
+    </div></div>
+  </div>
+
+  <!-- ===== DAGR ===== -->
+  <div id="dagr" class="section">
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Capabilities &amp; Features</div><div class="card-body">
+      <ul>
+        <li>12-channel GPS, L1/L2, DGPS</li><li>999 waypoints, 15 routes (1000 legs each)</li>
+        <li>Anti-jam/spoof (with crypto)</li><li>NVG compatible, 1m water resistant</li>
+        <li>Internal compass for track/ground speed</li>
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Start-Up / Shutdown</div><div class="card-body">
+      <p class="sub-section-title">Start-Up</p>
+      <ol><li>PWR/QUIT  self-test  SKY VIEW  PRESENT POSITION</li><li>MENU x2 for main menu</li><li>Hold MENU for backlight toggle; MENU+UP/DOWN for brightness</li></ol>
+      <p class="sub-section-title">Shutdown</p>
+      <ol><li>Hold PWR/QUIT  30s warning</li><li>WP/ENTER to immediately shutdown</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Operating Mode / Waypoints</div><div class="card-body">
+      <p class="sub-section-title">Select Mode</p>
+      <ol><li>PRESENT POSITION  MENU  SELECT OP MODE</li><li>Choose CONTINUOUS/FIX/STNDBY  WP/ENTER</li></ol>
+      <p class="sub-section-title">Mark Present Position</p>
+      <ol><li>Hold WP/ENTER  MARK A WP  WP/ENTER  store</li></ol>
+      <p class="sub-section-title">Create New Waypoint</p>
+      <ol><li>Hold WP/ENTER  CREATE NEW WP  WP/ENTER</li><li>WAYPOINT EDITOR  revise fields  MENU  SAVE & EXIT</li></ol>
+    </div></div>
+
+    <div class="card"><div class="card-header" onclick="toggleCard(this)">Load COMSEC</div><div class="card-body">
+      <ol class="step-list"><li>Connect SKL to J1</li><li>PWR/QUIT  MENU x2  COMMUNICATIONS  CRYPTO FILL</li><li>CV LOADING INTERFACE  DS-102</li><li>SKL: highlight GPS 30 key  LOAD  RS-232 protocol  <span class="kbd">OK</span></li><li>READY TO SEND  <span class="kbd">OK</span></li><li>Observe CV STATUS filled</li></ol>
+    </div></div>
+  </div>
+
+  <div class="footer-meta"> Quick Reference • 1-118th INF • 2026</div>
+</div>
+
+<script>
+  // ----- Navigation -----
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelector(`.nav-btn[onclick="showSection('${id}')"]`).classList.add('active');
+  }
+
+  // ----- Card toggle -----
+  function toggleCard(header) {
+    const card = header.closest('.card');
+    card.classList.toggle('collapsed');
+  }
+
+  // ----- Search -----
+  function filterContent() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const sections = document.querySelectorAll('.section');
+    let hasResults = false;
+
+    sections.forEach(section => {
+      const cards = section.querySelectorAll('.card');
+      let sectionHasMatch = false;
+
+      cards.forEach(card => {
+        const body = card.querySelector('.card-body');
+        const text = body ? body.textContent.toLowerCase() : '';
+        const header = card.querySelector('.card-header');
+        const headerText = header ? header.textContent.toLowerCase() : '';
+
+        if (query === '' || text.includes(query) || headerText.includes(query)) {
+          card.style.display = '';
+          sectionHasMatch = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (sectionHasMatch) {
+        section.style.display = '';
+        hasResults = true;
+      } else {
+        section.style.display = 'none';
+      }
+    });
+
+    // If no results, show message
+    const existingMsg = document.getElementById('noResultsMsg');
+    if (!hasResults && query !== '') {
+      if (!existingMsg) {
+        const msg = document.createElement('div');
+        msg.id = 'noResultsMsg';
+        msg.className = 'no-results';
+        msg.innerHTML = ' No results found for "' + query + '"';
+        document.querySelector('.container').appendChild(msg);
+      } else {
+        existingMsg.style.display = '';
+      }
+    } else if (existingMsg) {
+      existingMsg.style.display = 'none';
+    }
+
+    // Auto-expand cards with matches
+    document.querySelectorAll('.card').forEach(card => {
+      if (card.style.display !== 'none' && query !== '') {
+        card.classList.remove('collapsed');
+      }
+    });
+  }
+
+  // Expand all cards initially
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('collapsed'));
+</script>
+</body>
+</html>
